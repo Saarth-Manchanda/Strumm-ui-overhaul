@@ -11,7 +11,7 @@ import { ARTWORK_QUALITY_LOW } from "web/lib/media";
 import { Search, Play } from "lucide-react";
 import { Song } from "@strumm/types";
 
-import LoginPage from "./login/page";
+import Landing from "web/components/Landing";
 import DiscoverySection, { DiscoverySkeleton } from "web/components/DiscoverySection";
 import LikedSongsSection, { LikedSongsSkeleton } from "web/components/LikedSongsSection";
 import RecentlyPlayedPlaylist from "web/components/RecentlyPlayedPlaylist";
@@ -46,7 +46,7 @@ export default function HomePage() {
   }, [searchQuery]);
 
   if (!user) {
-    return <LoginPage />;
+    return <Landing />;
   }
 
   return (
