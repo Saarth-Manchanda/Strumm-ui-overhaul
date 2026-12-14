@@ -8,23 +8,23 @@ export default function ThemeSwitcher() {
   const { currentTheme, setTheme, isAnimated, setAnimated, customImage, setCustomImage, customPrimary, customText, setCustomColors } = useThemeStore();
   const isCustom = currentTheme === "Custom";
 
-  const themes: Array<{ name: ThemeType; desc: string; preview: string; custom?: boolean }> = [
-    { name: "Obsidian", desc: "High-contrast dark for everyday listening.", preview: "bg-[#050505] border-[#2A2A2A]" },
-    { name: "Black Cherry", desc: "Rich, moody reds for late-night sessions.", preview: "bg-[#080203] border-[#3D1A22]" },
-    { name: "Vinyl Classic", desc: "Warm retro tones for relaxed playback.", preview: "bg-[#070605] border-[#3A3027]" },
-    { name: "Ocean Drive", desc: "Cool neon blues for energetic mixes.", preview: "bg-[#02060C] border-[#163555]" },
-    { name: "Monochrome", desc: "Pure black-and-white, maximum clarity.", preview: "bg-[#000000] border-[#3F3F46]" },
-    { name: "Aurora", desc: "Fresh greens for calm, immersive listening.", preview: "bg-[#010806] border-[#145741]" },
-    { name: "Sunset Blvd", desc: "Warm gold and violet for evening vibes.", preview: "bg-[#09040F] border-[#43245E]" },
-    { name: "Rose Garden", desc: "Soft rose tones for a warm, personal feel.", preview: "bg-[#0C0408] border-[#4A1E36]" },
-    { name: "Cyberpunk", desc: "High-energy neon for bold, loud sessions.", preview: "bg-[#000000] border-[#2F2F3A]" },
-    { name: "Sage Forest", desc: "Earthy greens for focused, mellow listening.", preview: "bg-[#060907] border-[#2D3B32]" },
-    { name: "Midnight Amethyst", desc: "Deep violet for immersive night listening.", preview: "bg-[#040208] border-[#352A52]" },
-    { name: "Glacial Blue", desc: "Crisp icy blues for clean, bright focus.", preview: "bg-[#03060A] border-[#223044]" },
-    { name: "Night Drive", desc: "Cool indigo glow for focused late-night drives.", preview: "bg-[#02040A] border-[#1A2A44]" },
-    { name: "Studio Warmth", desc: "Cozy amber tones for intimate, creative listening.", preview: "bg-[#0A0705] border-[#3A2C1F]" },
-    { name: "Mint Chill", desc: "Fresh teal palette for calm, refreshing sessions.", preview: "bg-[#030807] border-[#1B3A33]" },
-    { name: "Custom", desc: "Your palette — pick colors that match your mood.", preview: "bg-[#0A0C12] border-[#6C8CFF]", custom: true },
+  const themes: Array<{ name: ThemeType; desc: string; custom?: boolean }> = [
+    { name: "Obsidian", desc: "High-contrast dark for everyday listening." },
+    { name: "Black Cherry", desc: "Rich, moody reds for late-night sessions." },
+    { name: "Vinyl Classic", desc: "Warm retro tones for relaxed playback." },
+    { name: "Ocean Drive", desc: "Cool neon blues for energetic mixes." },
+    { name: "Monochrome", desc: "Pure black-and-white, maximum clarity." },
+    { name: "Aurora", desc: "Fresh greens for calm, immersive listening." },
+    { name: "Sunset Blvd", desc: "Warm gold and violet for evening vibes." },
+    { name: "Rose Garden", desc: "Soft rose tones for a warm, personal feel." },
+    { name: "Cyberpunk", desc: "High-energy neon for bold, loud sessions." },
+    { name: "Sage Forest", desc: "Earthy greens for focused, mellow listening." },
+    { name: "Midnight Amethyst", desc: "Deep violet for immersive night listening." },
+    { name: "Glacial Blue", desc: "Crisp icy blues for clean, bright focus." },
+    { name: "Night Drive", desc: "Cool indigo glow for focused late-night drives." },
+    { name: "Studio Warmth", desc: "Cozy amber tones for intimate, creative listening." },
+    { name: "Mint Chill", desc: "Fresh teal palette for calm, refreshing sessions." },
+    { name: "Custom", desc: "Your palette — pick colors that match your mood.", custom: true },
   ];
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -92,8 +92,8 @@ export default function ThemeSwitcher() {
                 : "bg-surface border-border/60 hover:border-muted/50"
             }`}
           >
-            <div className={`w-8 h-8 rounded-full border ${t.preview} flex-shrink-0 flex items-center justify-center`}>
-              {currentTheme === t.name && <Check className="w-4 h-4 text-primary" />}
+            <div data-theme={t.name} className="w-8 h-8 rounded-full border border-border bg-[var(--primary)] flex-shrink-0 flex items-center justify-center">
+              {currentTheme === t.name && <Check className="w-4 h-4 text-background" />}
             </div>
             <div>
               <div className="font-editorial text-lg leading-none mb-1 text-text">{t.name}</div>

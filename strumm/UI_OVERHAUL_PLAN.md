@@ -19,7 +19,7 @@ Reference: Depolish. Flat near-black, off-white, one orange accent, thin rules, 
 
 ## Phases (one per session; tick when done)
 - [x] **0. Landing page.** `components/Landing.tsx`, `CursorTrail.tsx`, shown at `/` when logged out. Login stays at `/login`. Text is `[enter text here]` slots. Font import fixed.
-- [ ] **1. Tokens** (`app/globals.css`, biggest change for least code). In `@theme`, set `--radius-*` to 0-2px and `--shadow-*` to none. Flatten `.reform-panel/card/chip/input`, `.glass`, `.text-glow`, `.box-glow`, body gradients. New default colours: bg `#101112`, text `#e6e4df`, line `#2a2b2c`, accent `#f0541e`. Remove the radial overlay in `app/layout.tsx`.
+- [x] **1. Tokens** (`app/globals.css`, biggest change for least code). In `@theme`, set `--radius-*` to 0-2px and `--shadow-*` to none. Flatten `.reform-panel/card/chip/input`, `.glass`, `.text-glow`, `.box-glow`, body gradients. New default colours: bg `#101112`, text `#e6e4df`, line `#2a2b2c`, accent `#f0541e`. Remove the radial overlay in `app/layout.tsx`.
 - [ ] **2. Shell.** `Navigation.tsx` (plain rows, orange bar for active, drop the tagline chip), `MobileBottomNav.tsx`, `FriendActivitySidebar.tsx`, `ConditionalFooter.tsx`, `AuthWrapper.tsx`.
 - [ ] **3. Player.** `EditorialPlayer.tsx`, `FullscreenPlayerOverlay.tsx`, `player/SeekBar.tsx`. Leave `AudioEngine.tsx` alone.
 - [ ] **4. Main pages.** Replace the hero headers with one shared `PageHeader`: home, search, playlists, playlist detail, podcasts, settings.

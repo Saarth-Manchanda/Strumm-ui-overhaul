@@ -2,154 +2,71 @@
 
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap");
 
-:root {
-  /* Obsidian Theme (Default) — amplified contrast */
-  --background: #050505;
-  --surface: #101010;
-  --surface-elevated: #181818;
-  --primary: #FF4D00;
-  --primary-hover: #FF7A1A;
-  --accent: #FFD166;
-  --text: #FFFFFF;
-  --text-on-primary: #000000;
-  --muted: #9A9AA2;
-  --border: #2A2A2A;
-  --glow: rgba(255, 77, 0, 0.28);
+:root,
+[data-theme="Obsidian"] {
+  --background: #101112;
+  --surface: #141516;
+  --surface-elevated: #1b1c1d;
+  --primary: #f0541e;
+  --primary-hover: #ff6a37;
+  --accent: #e6e4df;
+  --text: #e6e4df;
+  --text-on-primary: #101112;
+  --muted: #8a8a86;
+  --border: #2a2b2c;
+  --glow: transparent;
 }
 
-/* ── Black Cherry (merged with Rose Garden) ── */
-[data-theme="Black Cherry"] {
-  --background: #080203;
-  --surface: #14090B;
-  --surface-elevated: #211013;
+/* Themes change the accent only. */
+[data-theme="Black Cherry"],
+[data-theme="Rose Garden"] {
   --primary: #FF2D55;
   --primary-hover: #FF5C7A;
   --accent: #FFE066;
-  --text: #FFF5F7;
-  --text-on-primary: #000000;
-  --muted: #C08A92;
-  --border: #3D1A22;
-  --glow: rgba(255, 45, 85, 0.25);
 }
-
-/* ── Vinyl Classic (merged with Studio Warmth) ── */
-[data-theme="Vinyl Classic"] {
-  --background: #070605;
-  --surface: #181310;
-  --surface-elevated: #241D18;
+[data-theme="Vinyl Classic"],
+[data-theme="Studio Warmth"] {
   --primary: #FFB347;
   --primary-hover: #FFC97A;
   --accent: #E0C097;
-  --text: #FFF8F0;
-  --text-on-primary: #000000;
-  --muted: #C8A889;
-  --border: #3A3027;
-  --glow: rgba(255, 179, 71, 0.22);
 }
-
-/* ── Ocean Drive (merged with Glacial Blue, Night Drive) ── */
-[data-theme="Ocean Drive"] {
-  --background: #02060C;
-  --surface: #071322;
-  --surface-elevated: #0F1A2B;
+[data-theme="Ocean Drive"],
+[data-theme="Glacial Blue"],
+[data-theme="Night Drive"] {
   --primary: #38BDF8;
   --primary-hover: #7DD3FC;
   --accent: #FF2E93;
-  --text: #F0F9FF;
-  --text-on-primary: #000000;
-  --muted: #93C5FD;
-  --border: #223044;
-  --glow: rgba(56, 189, 248, 0.22);
 }
-
-/* ── Monochrome ── */
 [data-theme="Monochrome"] {
-  --background: #000000;
-  --surface: #0E0E10;
-  --surface-elevated: #18181B;
-  --primary: #A1A1AA;
-  --primary-hover: #D4D4D8;
-  --accent: #E4E4E7;
-  --text: #FFFFFF;
-  --text-on-primary: #000000;
-  --muted: #71717A;
-  --border: #3F3F46;
-  --glow: rgba(255, 255, 255, 0.18);
+  --primary: #E6E4DF;
+  --primary-hover: #FFFFFF;
+  --accent: #A1A1AA;
 }
-
-/* ── Aurora (merged with Mint Chill) ── */
-[data-theme="Aurora"] {
-  --background: #010806;
-  --surface: #061711;
-  --surface-elevated: #0A261C;
+[data-theme="Aurora"],
+[data-theme="Mint Chill"] {
   --primary: #00D084;
   --primary-hover: #34F5A8;
   --accent: #7C83FF;
-  --text: #EFFFF8;
-  --text-on-primary: #000000;
-  --muted: #7EE7C4;
-  --border: #145741;
-  --glow: rgba(0, 208, 132, 0.22);
 }
-
-/* ── Cyberpunk ── */
 [data-theme="Cyberpunk"] {
-  --background: #000000;
-  --surface: #09090B;
-  --surface-elevated: #141418;
   --primary: #FAFF00;
   --primary-hover: #FFFF66;
   --accent: #00F0FF;
-  --text: #FFFFFF;
-  --text-on-primary: #000000;
-  --muted: #A1A1AA;
-  --border: #2F2F3A;
-  --glow: rgba(250, 255, 0, 0.22);
 }
-
-/* ── Sunset Blvd ── */
 [data-theme="Sunset Blvd"] {
-  --background: #09040F;
-  --surface: #160C22;
-  --surface-elevated: #241437;
   --primary: #FFB000;
   --primary-hover: #FFD000;
   --accent: #FF4FD8;
-  --text: #FFF7E8;
-  --text-on-primary: #000000;
-  --muted: #F59E0B;
-  --border: #43245E;
-  --glow: rgba(255, 176, 0, 0.22);
 }
-
-/* ── Sage Forest ── */
 [data-theme="Sage Forest"] {
-  --background: #060907;
-  --surface: #0F1511;
-  --surface-elevated: #18221B;
   --primary: #9AE6B4;
   --primary-hover: #C6F6D5;
   --accent: #E2E8F0;
-  --text: #F0FFF4;
-  --text-on-primary: #000000;
-  --muted: #A7C4B5;
-  --border: #2D3B32;
-  --glow: rgba(154, 230, 180, 0.18);
 }
-
-/* ── Midnight Amethyst ── */
 [data-theme="Midnight Amethyst"] {
-  --background: #040208;
-  --surface: #0E0918;
-  --surface-elevated: #18122A;
   --primary: #A855F7;
   --primary-hover: #C084FC;
   --accent: #FDE047;
-  --text: #FAF5FF;
-  --text-on-primary: #000000;
-  --muted: #C4B5FD;
-  --border: #352A52;
-  --glow: rgba(168, 85, 247, 0.24);
 }
 
 /* ── Custom ── */
@@ -185,7 +102,24 @@ html[data-theme="Custom"] {
   --color-glow: var(--glow);
 
   --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Clash Display", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-display: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  --radius-4xl: 2px;
+
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
 }
 
 /* Micro-Animations toggle — hard kill for all CSS-driven motion */
@@ -221,41 +155,28 @@ body {
   font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(1200px 600px at 100% -10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 30%, transparent), transparent 35%);
-  background-attachment: fixed;
 }
 
 /* Typography styles — bold & expressive */
+h1, h2, h3, h4, .font-editorial, nav, label {
+  font-family: var(--font-display);
+}
 h1, h2, h3, h4, .font-editorial {
-  font-family: "Clash Display", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   font-weight: 800;
 }
 
 h1 { line-height: 0.95; }
 h2, h3 { line-height: 1.05; }
 
-/* Bold UI primitives */
-.reform-panel {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-elevated) 92%, transparent), color-mix(in srgb, var(--surface) 96%, transparent));
-  border: 1.5px solid color-mix(in srgb, var(--border) 85%, var(--primary) 15%);
-  border-radius: 1.25rem;
-  box-shadow: 0 18px 50px -28px color-mix(in srgb, var(--primary) 45%, transparent), inset 0 1px 0 rgba(255,255,255,0.04);
-}
-
+/* Flat UI primitives: 1px lines, square corners, no glow */
+.reform-panel,
 .reform-card {
-  background: color-mix(in srgb, var(--surface) 88%, black 12%);
-  border: 1.5px solid var(--border);
-  border-radius: 1rem;
-  box-shadow: 0 10px 30px -18px rgba(0,0,0,0.8);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 .reform-card:hover {
-  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
-  box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--primary) 35%, transparent);
-  transform: translateY(-2px);
+  border-color: var(--primary);
 }
 
 .reform-chip {
@@ -263,33 +184,29 @@ h2, h3 { line-height: 1.05; }
   align-items: center;
   gap: 0.35rem;
   padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border));
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
-  color: var(--primary);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-display);
   font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .reform-input {
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  border: 1.5px solid color-mix(in srgb, var(--border) 80%, transparent);
-  border-radius: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
   color: var(--text);
 }
 .reform-input:focus {
   outline: none;
-  border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+  border-color: var(--primary);
 }
 
 .reform-heading-xl {
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 900;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 /* Custom Scrollbars */
@@ -304,7 +221,6 @@ h2, h3 { line-height: 1.05; }
 
 ::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--muted) 35%, var(--surface-elevated));
-  border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -320,19 +236,12 @@ h2, h3 { line-height: 1.05; }
 
 /* Custom Glassmorphism styles */
 .glass {
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid color-mix(in srgb, var(--border) 70%, rgba(255,255,255,0.08));
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
-.text-glow {
-  text-shadow: 0 0 18px var(--glow), 0 0 2px color-mix(in srgb, var(--primary) 50%, transparent);
-}
-
-.box-glow {
-  box-shadow: 0 8px 40px var(--glow), 0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent);
-}
+.text-glow { text-shadow: none; }
+.box-glow { box-shadow: none; }
 
 /* ── Image lazy-load skeleton shimmer ── */
 @keyframes image-shimmer {
