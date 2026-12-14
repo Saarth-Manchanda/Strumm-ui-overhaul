@@ -175,7 +175,7 @@ export default function FriendActivitySidebar({
   if (isCollapsed) {
     return (
       <>
-        <aside className="w-16 border-l border-border/60 bg-surface/20 hidden xl:flex flex-col h-screen fixed right-0 top-0 pt-6 pb-20 px-2 z-20 backdrop-blur-md items-center transition-all duration-300">
+        <aside className="w-16 border-l border-border/60 bg-surface hidden xl:flex flex-col h-screen fixed right-0 top-0 pt-6 pb-20 px-2 z-20 items-center transition-all duration-300">
           {/* Toggle button to expand */}
           <button
             onClick={onToggleCollapse}
@@ -198,7 +198,7 @@ export default function FriendActivitySidebar({
                       decoding="async" 
                       className={`w-9 h-9 rounded-full object-cover border transition ${
                         hasSong 
-                          ? "border-green-500 animate-pulse" 
+                          ? "border-green-500" 
                           : isOnline 
                             ? "border-green-500/50" 
                             : "border-border"
@@ -207,7 +207,7 @@ export default function FriendActivitySidebar({
                   ) : (
                     <div className={`w-9 h-9 rounded-full bg-surface-elevated flex items-center justify-center border transition ${
                       hasSong 
-                        ? "border-green-500 animate-pulse" 
+                        ? "border-green-500" 
                         : isOnline 
                           ? "border-green-500/50" 
                           : "border-border"
@@ -355,7 +355,7 @@ export default function FriendActivitySidebar({
 
   return (
     <>
-      <aside className="w-80 border-l border-border/60 bg-surface/20 hidden xl:flex flex-col h-screen fixed right-0 top-0 pt-6 pb-20 px-5 z-20 backdrop-blur-md overflow-y-auto transition-all duration-300">
+      <aside className="w-80 border-l border-border/60 bg-surface hidden xl:flex flex-col h-screen fixed right-0 top-0 pt-6 pb-20 px-5 z-20 overflow-y-auto transition-all duration-300">
         <div className="flex items-center justify-between border-b border-border/20 pb-4 mb-4 gap-3">
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-primary" />
@@ -376,11 +376,11 @@ export default function FriendActivitySidebar({
             <span>Syncing circle waves...</span>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="divide-y divide-border -mx-5">
             {friends.map((friend) => {
               const hasSongActivity = !!friend.currentActivity?.song;
               return (
-                <div key={friend.id} className="p-3 bg-surface-elevated/20 border border-border/40 rounded-xl space-y-3 min-w-0 transition hover:border-primary/20">
+                <div key={friend.id} className="px-5 py-4 space-y-3 min-w-0 hover:bg-surface-elevated">
                   <div className="flex items-center justify-between gap-2.5 min-w-0">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       {friend.avatar ? (
@@ -408,7 +408,7 @@ export default function FriendActivitySidebar({
                         <Send className="w-3.5 h-3.5" />
                       </button>
                       {hasSongActivity ? (
-                        <span className="w-1.5 h-1.5 bg-green-500 rounded-full flex-shrink-0 animate-pulse" />
+                        <span className="w-1.5 h-1.5 bg-green-500 rounded-full flex-shrink-0" />
                       ) : friend.isOnline ? (
                         <span className="w-1.5 h-1.5 bg-green-500 rounded-full flex-shrink-0" />
                       ) : null}

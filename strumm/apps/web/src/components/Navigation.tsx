@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuthStore } from "web/store/useAuthStore";
 import { signOut } from "next-auth/react";
-import { motion } from "framer-motion";
 import {
   Home,
   ListMusic,
@@ -48,45 +47,29 @@ export default function Navigation() {
 
   const sidebarContent = (
     <>
-      <div className="p-5 flex-grow overflow-y-auto min-h-0 scrollbar-none">
-        <div className="mb-7 flex items-start justify-between gap-3">
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-3 hover:opacity-95 transition group"
-            >
-              <div className="p-1.5 rounded-xl border border-primary/30 bg-primary/10 box-glow">
-                <BrandLogo variant="mark" size="sm" priority />
-              </div>
-              <span className="text-3xl font-editorial text-text tracking-tight font-black leading-none group-hover:text-primary transition-colors">
-                strumm~
-              </span>
-            </Link>
-            <span className="reform-chip mt-3 ml-1">Where your music lives</span>
-          </div>
-        </div>
+      <div className="flex-grow overflow-y-auto min-h-0 scrollbar-none">
+        <Link href="/" className="flex items-center gap-3 px-6 h-20 border-b border-border">
+          <BrandLogo variant="mark" size="sm" priority />
+          <span className="font-editorial text-xl font-extrabold tracking-widest uppercase">strumm~</span>
+        </Link>
 
-        <nav className="space-y-1.5">
+        <nav className="py-4">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = isNavActive(pathname, item.href);
             return (
-              <Link key={item.href} href={item.href}>
-                <motion.span
-                  whileHover={{ scale: 1.02, x: 4 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                  className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-[13px] font-extrabold tracking-wide uppercase transition cursor-pointer select-none ${
-                    isActive
-                      ? "bg-primary text-background border border-primary shadow-[0_8px_24px_-12px_var(--glow)]"
-                      : "text-muted hover:text-text hover:bg-surface-elevated/70 border border-transparent hover:border-border/70"
-                  }`}
-                >
-                  <Icon
-                    className={`w-4.5 h-4.5 ${isActive ? "text-background" : "text-muted"}`}
-                  />
-                  {item.label}
-                </motion.span>
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-4 px-6 py-3 border-l-2 text-xs tracking-[0.2em] uppercase ${
+                  isActive
+                    ? "border-primary text-primary bg-surface-elevated"
+                    : "border-transparent text-muted hover:text-text hover:bg-surface-elevated"
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                {item.label}
               </Link>
             );
           })}
@@ -94,7 +77,7 @@ export default function Navigation() {
       </div>
 
       {user && (
-        <div className="p-4 border-t-2 border-primary/20 bg-gradient-to-r from-primary/10 via-surface/40 to-transparent flex items-center justify-between gap-3">
+        <div className="p-4 border-t border-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {avatarUrl ? (
               <img
@@ -102,34 +85,31 @@ export default function Navigation() {
                 alt={user.displayName}
                 loading="lazy"
                 decoding="async"
-                className="w-9 h-9 rounded-xl object-cover shadow border-2 border-primary/30"
+                className="w-9 h-9 object-cover border border-border"
               />
             ) : (
-              <div className="w-9 h-9 rounded-xl bg-surface-elevated border-2 border-border flex items-center justify-center">
+              <div className="w-9 h-9 bg-surface-elevated border border-border flex items-center justify-center">
                 <UserIcon className="w-4 h-4 text-accent" />
               </div>
             )}
             <div className="text-left min-w-0">
-              <div className="text-xs font-black text-text truncate leading-tight uppercase tracking-wide">
+              <div className="text-xs font-bold text-text truncate leading-tight uppercase tracking-wide">
                 {user.displayName}
               </div>
-              <div className="text-[10px] text-primary/80 font-semibold truncate">
+              <div className="text-[10px] text-muted truncate">
                 @{user.username}
               </div>
             </div>
           </div>
 
-          <motion.button
+          <button
             onClick={handleLogout}
-            whileHover={{ scale: 1.1, rotate: 8 }}
-            whileTap={{ scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 420, damping: 24 }}
-            className="p-2 hover:bg-primary/15 text-primary rounded-xl border border-transparent hover:border-primary/30 cursor-pointer transition"
+            className="p-2 text-muted hover:text-primary border border-transparent hover:border-border cursor-pointer"
             title="Sign out session"
             aria-label={`Sign out ${user.displayName}`}
           >
-            <LogOut className="w-4.5 h-4.5" />
-          </motion.button>
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
       )}
     </>
@@ -138,7 +118,7 @@ export default function Navigation() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex fixed inset-y-0 left-0 w-64 bg-surface/70 border-r-2 border-border/70 flex-col justify-between z-30 backdrop-blur-xl shadow-[8px_0_40px_-30px_var(--glow)]">
+      <aside className="hidden md:flex fixed inset-y-0 left-0 w-64 bg-surface border-r border-border flex-col justify-between z-30">
         {sidebarContent}
       </aside>
 

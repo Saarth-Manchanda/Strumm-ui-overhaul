@@ -19,9 +19,9 @@ export default function ConditionalFooter() {
   const sidebarOffset = user ? "md:ml-64" : "";
 
   return (
-    <footer className={`border-t border-border/40 bg-background/80 backdrop-blur-md mt-auto ${sidebarOffset}`}>
+    <footer className={`border-t border-border bg-background mt-auto ${sidebarOffset}`}>
       <div className="max-w-7xl px-4 sm:px-6 py-4 sm:py-6">
-        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-[11px] text-muted">
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.15em] font-[family-name:var(--font-display)] text-muted">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             <span className="font-semibold text-text whitespace-nowrap">© {new Date().getFullYear()} Strumm</span>
             {footerLinks.slice(0, 6).map((link) => (

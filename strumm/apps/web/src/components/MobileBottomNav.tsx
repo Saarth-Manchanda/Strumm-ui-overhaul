@@ -59,8 +59,8 @@ export default function MobileBottomNav() {
   return (
     <>
       {/* Bottom navigation bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-2xl border-t-2 border-primary/20 shadow-[0_-12px_40px_-24px_var(--glow)] safe-area-bottom">
-        <div className="flex items-center justify-around px-2 py-2">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface border-t border-border safe-area-bottom">
+        <div className="grid grid-cols-4">
           {bottomNavItems.map((item) => {
             const Icon = item.icon;
             const active = item.href !== "#more" ? isActive(item.href) : false;
@@ -72,15 +72,15 @@ export default function MobileBottomNav() {
                 onClick={() => setShowMore(true)}
                 whileTap={{ scale: 0.92 }}
                 transition={{ type: "spring", stiffness: 500, damping: 20 }}
-                className={`flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-2xl transition cursor-pointer select-none min-w-0 ${
+                className={`flex flex-col items-center justify-center gap-1 py-3 border-t-2 cursor-pointer select-none min-w-0 ${
                   isMoreActive
-                    ? "text-primary bg-primary/10 border border-primary/30"
-                    : "text-muted hover:text-text"
+                    ? "text-primary border-primary"
+                    : "text-muted border-transparent"
                 }`}
                 aria-label="More options"
               >
                 <Icon className="w-5 h-5" />
-                <span className="text-[9px] font-extrabold tracking-[0.12em] uppercase">
+                <span className="font-[family-name:var(--font-display)] text-[10px] tracking-[0.15em] uppercase">
                   {item.label}
                 </span>
               </motion.button>
@@ -88,29 +88,16 @@ export default function MobileBottomNav() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-2xl transition min-w-0 border ${
+                className={`flex flex-col items-center justify-center gap-1 py-3 border-t-2 min-w-0 ${
                   active
-                    ? "text-primary bg-primary/10 border-primary/30"
-                    : "text-muted hover:text-text border-transparent"
+                    ? "text-primary border-primary"
+                    : "text-muted border-transparent"
                 }`}
               >
-                <motion.div
-                  whileTap={{ scale: 0.92 }}
-                  transition={{ type: "spring", stiffness: 500, damping: 20 }}
-                  className="flex flex-col items-center justify-center gap-1"
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="text-[9px] font-extrabold tracking-[0.12em] uppercase">
-                    {item.label}
-                  </span>
-                </motion.div>
-                {active && (
-                  <motion.div
-                    layoutId="bottom-nav-indicator"
-                    className="w-4 h-1 rounded-full bg-primary -mt-0.5"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
+                <Icon className="w-5 h-5" />
+                <span className="font-[family-name:var(--font-display)] text-[10px] tracking-[0.15em] uppercase">
+                  {item.label}
+                </span>
               </Link>
             );
           })}
@@ -128,7 +115,7 @@ export default function MobileBottomNav() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setShowMore(false)}
-              className="absolute inset-0 bg-background/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-background/80"
             />
 
             {/* Sheet */}
@@ -137,7 +124,7 @@ export default function MobileBottomNav() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 260 }}
-              className="absolute bottom-0 left-0 right-0 bg-surface border-t border-border/70 rounded-t-2xl shadow-2xl max-h-[85vh] overflow-y-auto"
+              className="absolute bottom-0 left-0 right-0 bg-surface border-t border-border/70 max-h-[85vh] overflow-y-auto"
             >
               {/* Sheet handle */}
               <div className="flex items-center justify-between px-5 pt-4 pb-2 border-b border-border/20 sticky top-0 bg-surface z-10">
@@ -169,10 +156,10 @@ export default function MobileBottomNav() {
                         alt={user.displayName}
                         loading="lazy"
                         decoding="async"
-                        className="w-10 h-10 rounded-full object-cover shadow border border-border/40"
+                        className="w-10 h-10 object-cover border border-border"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-surface-elevated border border-border flex items-center justify-center">
+                      <div className="w-10 h-10 bg-surface-elevated border border-border flex items-center justify-center">
                         <User className="w-5 h-5 text-accent" />
                       </div>
                     )}
@@ -207,10 +194,10 @@ export default function MobileBottomNav() {
                         whileHover={{ x: 4 }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: "spring", stiffness: 500, damping: 20 }}
-                        className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer select-none ${
+                        className={`flex items-center gap-3.5 px-4 py-3 border-l-2 text-xs tracking-[0.2em] uppercase font-[family-name:var(--font-display)] cursor-pointer select-none ${
                           active
-                            ? "bg-primary/10 text-primary border border-primary/20"
-                            : "text-muted hover:text-text hover:bg-surface-elevated/40 border border-transparent"
+                            ? "border-primary text-primary bg-surface-elevated"
+                            : "border-transparent text-muted hover:text-text"
                         }`}
                       >
                         <Icon className={`w-4.5 h-4.5 ${active ? "text-primary" : "text-muted"}`} />
