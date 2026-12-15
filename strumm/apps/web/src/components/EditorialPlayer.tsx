@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePlayerStore } from "web/store/usePlayerStore";
-import { useThemeStore } from "web/store/useThemeStore";
 import { useAuthStore } from "web/store/useAuthStore";
 import { Play, Pause, SkipForward, SkipBack, Shuffle, Repeat, Volume2, ListMusic, Maximize, Heart, Trash2, ChevronUp, ChevronDown, Loader2, Clock } from "lucide-react";
 import { motion, AnimatePresence, Reorder } from "framer-motion";
@@ -58,7 +57,6 @@ export default function EditorialPlayer() {
 
   const { token } = useAuthStore();
 
-  const { isAnimated } = useThemeStore();
   const [showQueue, setShowQueue] = useState(false);
   const [, setIsFullscreen] = useState(false);
   const [showFullscreenMenu, setShowFullscreenMenu] = useState(false);
@@ -293,7 +291,7 @@ export default function EditorialPlayer() {
 
   return (
     <>
-      <div className="fixed bottom-[64px] md:bottom-0 left-0 md:left-64 right-0 z-40 bg-surface/85 backdrop-blur-2xl border-t-2 border-primary/25 shadow-[0_-18px_50px_-30px_var(--glow)] px-3 sm:px-4 md:px-8 py-3 md:py-4">
+      <div className="fixed bottom-[64px] md:bottom-0 left-0 md:left-64 right-0 z-40 bg-surface border-t border-border px-3 sm:px-4 md:px-8 py-3 md:py-4">
         {/* Mobile thin top playbar. The absolute wrapper keeps SeekBar itself
             `relative`, so its fill can be positioned without fighting the
             position utility. */}
@@ -304,7 +302,7 @@ export default function EditorialPlayer() {
             onSeek={handleSeek}
             label="Playback position"
             className="h-full w-full bg-transparent"
-            fillClassName="bg-primary shadow-[0_0_16px_var(--glow)]"
+            fillClassName="bg-primary"
           />
         </div>
         
@@ -319,21 +317,16 @@ export default function EditorialPlayer() {
               }
             }}
           >
-            <motion.div 
-              animate={isAnimated && isPlaying ? { rotate: 360 } : {}}
-              transition={isAnimated && isPlaying ? { repeat: Infinity, duration: 15, ease: "linear" } : {}}
-              className="w-11 h-11 md:w-12 md:h-12 rounded-full overflow-hidden border border-border/80 flex-shrink-0 relative shadow-lg bg-surface-elevated"
-            >
+            <div className="w-11 h-11 md:w-12 md:h-12 overflow-hidden border border-border flex-shrink-0 bg-surface-elevated">
               <SongArtwork song={currentSong} className="w-full h-full" quality={ARTWORK_QUALITY_LOW} />
-              <div className="absolute inset-4 rounded-full bg-background border border-border/40" /> {/* Vinyl hole effect */}
-            </motion.div>
+            </div>
             
             <div className="min-w-0 flex-1 overflow-hidden pr-2">
               <h4 className="font-editorial text-text text-base leading-tight truncate font-bold w-full">
                 {currentSong.title}
               </h4>
               {playerError ? (
-                <p className="text-xs text-red-500 font-semibold animate-pulse leading-tight truncate mt-0.5 w-full">
+                <p className="text-xs text-red-500 font-semibold leading-tight truncate mt-0.5 w-full">
                   {playerError}
                 </p>
               ) : isPlayerLoading ? (
@@ -356,13 +349,12 @@ export default function EditorialPlayer() {
                 aria-label={isShuffle ? "Disable shuffle" : "Enable shuffle"}
                 aria-pressed={isShuffle}
                 title={repeatMode === "one" ? "Turn off Repeat One to use Shuffle" : isShuffle ? "Disable Shuffle" : "Enable Shuffle"}
-                className={`hidden md:block p-1.5 rounded-lg cursor-pointer transition ${repeatMode === "one" ? "opacity-40 cursor-not-allowed text-muted" : isShuffle ? "bg-primary/25 text-primary-hover border border-primary/30 text-glow" : "text-muted hover:text-text border border-transparent"}`}
+                className={`hidden md:block p-1.5 rounded-lg cursor-pointer transition ${repeatMode === "one" ? "opacity-40 cursor-not-allowed text-muted" : isShuffle ? "text-primary border border-primary" : "text-muted hover:text-text border border-transparent"}`}
               >
                 <Shuffle className="w-3.5 h-3.5" />
               </motion.button>
               
               <motion.button 
-                whileHover={{ scale: 1.15 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={prev} 
                 aria-label="Previous track"
@@ -373,12 +365,11 @@ export default function EditorialPlayer() {
               </motion.button>
               
               <motion.button 
-                whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={togglePlay} 
                 aria-label={isPlaying ? "Pause" : "Play"}
                 title={isPlaying ? "Pause" : "Play"}
-                className="p-3.5 bg-primary text-background rounded-2xl cursor-pointer transition shadow-[0_10px_24px_-10px_var(--glow)] border border-primary/60"
+                className="p-3.5 bg-primary hover:bg-primary-hover text-background cursor-pointer transition-colors"
               >
                 {isPlaying ? <Pause className="w-4.5 h-4.5 fill-current" /> : <Play className="w-4.5 h-4.5 fill-current translate-x-0.5" />}
               </motion.button>
@@ -393,7 +384,6 @@ export default function EditorialPlayer() {
               </button>
               
               <motion.button 
-                whileHover={{ scale: 1.15 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={next} 
                 aria-label="Next track"
@@ -408,7 +398,7 @@ export default function EditorialPlayer() {
                 title={`Repeat Mode: ${repeatMode === "none" ? "Off" : repeatMode === "all" ? "Repeat All" : "Repeat One"}`}
                 aria-label={`Repeat mode: ${repeatMode === "none" ? "off" : repeatMode === "all" ? "all" : "one"}`}
                 aria-pressed={repeatMode !== "none"}
-                className={`hidden md:block p-1.5 rounded-lg cursor-pointer transition relative ${repeatMode !== "none" ? "bg-primary/25 text-primary-hover border border-primary/30 text-glow" : "text-muted hover:text-text border border-transparent"}`}
+                className={`hidden md:block p-1.5 rounded-lg cursor-pointer transition relative ${repeatMode !== "none" ? "text-primary border border-primary" : "text-muted hover:text-text border border-transparent"}`}
               >
                 <Repeat className="w-3.5 h-3.5" />
                 {repeatMode === "one" && <span className="absolute text-[8px] font-bold text-primary-hover translate-x-2 -translate-y-2">1</span>}
@@ -423,8 +413,8 @@ export default function EditorialPlayer() {
                 duration={duration}
                 onSeek={handleSeek}
                 label="Playback position"
-                className="flex-1 h-1 hover:h-1.5 bg-border/80 rounded-full transition-all"
-                fillClassName="bg-primary box-glow"
+                className="flex-1 h-1 bg-border"
+                fillClassName="bg-primary"
               />
               <span>{formatTime(duration)}</span>
             </div>
@@ -442,7 +432,7 @@ export default function EditorialPlayer() {
                 value={volume}
                 onChange={(e) => setVolume(parseFloat(e.target.value))}
                 aria-label="Volume"
-                className="w-20 h-1 bg-border/80 rounded-full appearance-none cursor-pointer accent-primary focus:outline-none"
+                className="w-20 h-1 bg-border/80 appearance-none cursor-pointer accent-primary focus:outline-none"
               />
             </div>
             
@@ -451,7 +441,7 @@ export default function EditorialPlayer() {
                 e.stopPropagation();
                 if (currentSong) toggleLike(currentSong).catch(console.error);
               }}
-              className={`p-2 rounded hover:bg-surface-elevated cursor-pointer transition ${isLiked ? "text-primary text-glow" : "text-muted hover:text-text"}`}
+              className={`p-2 rounded hover:bg-surface-elevated cursor-pointer transition ${isLiked ? "text-primary" : "text-muted hover:text-text"}`}
               aria-label={isLiked ? "Unlike this track" : "Like this track"}
               aria-pressed={isLiked}
               title={isLiked ? "Unlike" : "Like"}
@@ -466,12 +456,12 @@ export default function EditorialPlayer() {
               <div className="relative">
                 <button
                   onClick={() => openFullscreenPlayer()}
-                  className="p-2 rounded hover:bg-surface-elevated cursor-pointer transition text-primary text-glow"
+                  className="p-2 rounded hover:bg-surface-elevated cursor-pointer transition text-primary"
                   title={`Sleep timer: ${sleepTimerDuration === "end-of-track" ? "End of track" : `${sleepTimerDuration} min`}`}
                 >
-                  <Clock className="w-4 h-4 animate-pulse" />
+                  <Clock className="w-4 h-4" />
                 </button>
-                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-background text-[8px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-background text-[8px] font-bold flex items-center justify-center">
                   {sleepTimerDuration === "end-of-track" ? "♪" : String(sleepTimerDuration).slice(-1)}
                 </span>
               </div>
@@ -506,7 +496,7 @@ export default function EditorialPlayer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 15 }}
               transition={{ duration: 0.2 }}
-              className="absolute bottom-28 md:bottom-20 right-3 left-3 md:left-auto md:right-8 reform-panel p-4 md:w-[340px] max-h-[360px] overflow-y-auto shadow-2xl flex flex-col gap-2 border-primary/20"
+              className="absolute bottom-28 md:bottom-20 right-3 left-3 md:left-auto md:right-8 reform-panel p-4 md:w-[340px] max-h-[360px] overflow-y-auto flex flex-col gap-2 border-primary/20"
             >
               <div className="border-b border-border/20 pb-2 mb-1 flex justify-between items-center">
                 <h5 className="font-editorial text-text font-bold text-sm">Up Next ({queue.length})</h5>
