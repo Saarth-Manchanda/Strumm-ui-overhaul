@@ -13,6 +13,7 @@ import Link from "next/link";
 import SongArtwork from "web/components/SongArtwork";
 import { PageSkeleton } from "web/components/PageSkeleton";
 import { ARTWORK_QUALITY_THUMBNAIL, ARTWORK_QUALITY_LOW } from "web/lib/media";
+import PageHeader from "web/components/PageHeader";
 
 const SoundDNAChart = dynamic(() => import("web/components/SoundDNAChart"), {
   ssr: false,
@@ -479,20 +480,12 @@ function ProfilePageContent() {
   return (
     <div className="space-y-10 max-w-5xl soft-enter">
       {/* Header */}
-      <header className="reform-panel p-6 sm:p-8">
-        <span className="reform-chip">Curation Passport</span>
-        <h2 className="reform-heading-xl text-text mt-3">
-          {isOwnProfile ? <>Strumm <span className="text-primary">Passport</span></> : <>{displayedUser.displayName}&apos;s <span className="text-primary">Passport</span></>}
-        </h2>
-        <p className="mt-3 text-sm sm:text-base text-muted font-medium max-w-2xl">
-          Your listening identity, achievements, and taste profile — amplified.
-        </p>
-      </header>
+      <PageHeader index="07" label="Profile" title={isOwnProfile ? "Passport" : `${displayedUser.displayName}'s passport`} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Premium Physical Passport Card */}
-        <div className="lg:col-span-5 bg-surface border border-border/80 rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="absolute top-0 left-0 w-full h-[3px] bg-primary box-glow" />
+        <div className="lg:col-span-5 bg-surface border border-border/80 rounded-xl overflow-hidden relative">
+          <div className="absolute top-0 left-0 w-full h-[3px] bg-primary" />
           
           <div className="p-6 text-center space-y-6">
             {/* Stamp Logo */}
@@ -574,7 +567,7 @@ function ProfilePageContent() {
                   <button
                     disabled={socialLoading}
                     onClick={handleSendRequest}
-                    className="w-full px-4 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-semibold rounded-lg transition cursor-pointer select-none"
+                    className="w-full px-4 py-2 bg-primary hover:bg-primary-hover text-background text-xs font-semibold rounded-lg transition cursor-pointer select-none"
                   >
                     {socialLoading ? "Processing..." : "Add to Circle"}
                   </button>

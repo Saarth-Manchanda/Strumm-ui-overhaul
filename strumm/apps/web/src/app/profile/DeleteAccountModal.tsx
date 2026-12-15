@@ -40,14 +40,14 @@ export default function DeleteAccountModal({ isOpen, deleting, onClose, onConfir
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="absolute inset-0 bg-background/80 backdrop-blur-md"
+            className="absolute inset-0 bg-background/80"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: "spring", duration: 0.35 }}
-            className="relative w-full max-w-md bg-surface border border-border/80 rounded-xl p-6 shadow-2xl space-y-6 z-10"
+            className="relative w-full max-w-md bg-surface border border-border/80 rounded-xl p-6 space-y-6 z-10"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
@@ -101,7 +101,7 @@ export default function DeleteAccountModal({ isOpen, deleting, onClose, onConfir
               <button
                 onClick={handleConfirm}
                 disabled={confirmationInput.trim().toUpperCase() !== "DELETE" || deleting}
-                className="flex-1 py-2.5 bg-primary hover:bg-primary-hover text-white text-xs font-semibold rounded-lg transition cursor-pointer select-none disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex-1 py-2.5 bg-primary hover:bg-primary-hover text-background text-xs font-semibold rounded-lg transition cursor-pointer select-none disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 {deleting ? "Deleting..." : "Confirm Delete"}
               </button>

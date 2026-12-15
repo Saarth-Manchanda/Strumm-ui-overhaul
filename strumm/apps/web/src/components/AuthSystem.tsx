@@ -290,9 +290,7 @@ export default function AuthSystem() {
   };
 
   return (
-    <div className="reform-panel !rounded-3xl p-7 sm:p-8 max-w-md w-full shadow-2xl relative overflow-hidden border-primary/25">
-      <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary via-accent to-primary box-glow" />
-      <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
+    <div className="reform-panel p-7 sm:p-8 max-w-md w-full">
 
       {sessionExpired && (
         <div className="mb-5 flex items-center gap-2 text-xs text-primary bg-primary/5 border border-primary/20 p-3 rounded-lg">
@@ -384,7 +382,7 @@ export default function AuthSystem() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-text text-background hover:bg-white font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50"
+                  className="w-full py-2.5 bg-primary text-background hover:bg-primary-hover font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50"
                 >
                   {loading ? "Entering..." : "Enter Strumm"}
                   <ArrowRight className="w-4 h-4 text-background" />
@@ -427,7 +425,7 @@ export default function AuthSystem() {
                         <input type="email" placeholder="you@example.com" value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} required className="w-full bg-background border border-border rounded-lg pl-10 pr-4 py-2 text-sm text-text focus:outline-none focus:border-primary/50 transition" />
                       </div>
                     </div>
-                    <button type="submit" disabled={loading} className="w-full py-2 bg-primary hover:bg-primary-hover text-white font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50">
+                    <button type="submit" disabled={loading} className="w-full py-2 bg-primary hover:bg-primary-hover text-background font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50">
                       {loading ? "Sending code..." : "Send verification code"} <ArrowRight className="w-4 h-4" />
                     </button>
                   </form>
@@ -436,7 +434,7 @@ export default function AuthSystem() {
                 {forgotStep === "otp" && (
                   <form onSubmit={handleVerifyForgotOtp} className="space-y-3">
                     <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" placeholder="6-digit code" value={forgotOtp} onChange={(e) => setForgotOtp(e.target.value.replace(/\D/g, "").slice(0, 6))} required className="w-full bg-background border border-border rounded-lg px-4 py-3 text-center text-xl tracking-[0.5em] font-mono text-text focus:outline-none focus:border-primary/50 transition" />
-                    <button type="submit" disabled={loading || forgotOtp.length !== 6} className="w-full py-2 bg-primary hover:bg-primary-hover text-white font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50">
+                    <button type="submit" disabled={loading || forgotOtp.length !== 6} className="w-full py-2 bg-primary hover:bg-primary-hover text-background font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50">
                       {loading ? "Verifying..." : "Verify code"} <ArrowRight className="w-4 h-4" />
                     </button>
                     <button type="button" onClick={() => { setForgotStep("email"); setForgotOtp(""); setForgotMessage(null); }} className="w-full py-2 text-xs text-muted hover:text-text cursor-pointer transition">Change email or request another code</button>
@@ -454,7 +452,7 @@ export default function AuthSystem() {
                       <input type="password" autoComplete="new-password" value={forgotConfirmPassword} onChange={(e) => setForgotConfirmPassword(e.target.value)} required minLength={8} placeholder="Enter it again" className="w-full bg-background border border-border rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:border-primary/50 transition" />
                     </div>
                     <p className="text-[10px] text-muted">Use 8+ characters, including uppercase, lowercase and a number.</p>
-                    <button type="submit" disabled={loading} className="w-full py-2 bg-primary hover:bg-primary-hover text-white font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50">
+                    <button type="submit" disabled={loading} className="w-full py-2 bg-primary hover:bg-primary-hover text-background font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50">
                       {loading ? "Changing password..." : "Set new password"} <ArrowRight className="w-4 h-4" />
                     </button>
                   </form>
@@ -593,7 +591,7 @@ export default function AuthSystem() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-primary hover:bg-primary-hover text-white font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50"
+                className="w-full py-2.5 bg-primary hover:bg-primary-hover text-background font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50"
               >
                 {loading ? "Preparing your space..." : "Start your journey"}
                 <ArrowRight className="w-4 h-4" />
@@ -669,7 +667,7 @@ export default function AuthSystem() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 bg-primary hover:bg-primary-hover text-white font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50"
+                className="w-full py-2.5 bg-primary hover:bg-primary-hover text-background font-editorial text-sm font-semibold rounded-lg flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50"
               >
                 {loading ? "Verifying..." : "Verify and Access"}
                 <Send className="w-4 h-4" />

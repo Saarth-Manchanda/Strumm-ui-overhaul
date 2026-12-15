@@ -23,7 +23,7 @@ Reference: Depolish. Flat near-black, off-white, one orange accent, thin rules, 
 - [x] **2. Shell.** `Navigation.tsx` (plain rows, orange bar for active, drop the tagline chip), `MobileBottomNav.tsx`, `FriendActivitySidebar.tsx`, `ConditionalFooter.tsx`, `AuthWrapper.tsx`.
 - [x] **3. Player.** `EditorialPlayer.tsx`, `FullscreenPlayerOverlay.tsx`, `player/SeekBar.tsx`. Leave `AudioEngine.tsx` alone.
 - [x] **4. Main pages.** Replace the hero headers with one shared `PageHeader`: home, search, playlists, playlist detail, podcasts, settings.
-- [ ] **5. Remaining pages.** Rooms, circle, replay, profile, stats, lyrics, login (`AuthSystem.tsx`, waveform canvas with hardcoded orange).
+- [x] **5. Remaining pages.** Rooms, circle, replay, profile, stats, lyrics, login (`AuthSystem.tsx`, waveform canvas with hardcoded orange).
 - [ ] **6. Sweep.** Legal/error pages, loading skeletons, `ReplayShareModal.tsx` colours, mobile check.
 
 Each phase: `pnpm --filter web test`, then look at the pages at desktop and phone width.
