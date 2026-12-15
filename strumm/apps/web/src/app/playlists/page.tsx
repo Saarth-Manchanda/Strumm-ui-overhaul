@@ -10,6 +10,7 @@ import { apiUrl, cleanText } from "web/lib/api";
 import { useRouter } from "next/navigation";
 import SongArtwork from "web/components/SongArtwork";
 import { ARTWORK_QUALITY_HIGH } from "web/lib/media";
+import PageHeader from "web/components/PageHeader";
 
 const PlaylistImport = dynamic(() => import("web/components/PlaylistImport"), {
   loading: () => (
@@ -152,25 +153,15 @@ export default function PlaylistsPage() {
   return (
     <div className="space-y-10 soft-enter">
       {/* Header */}
-      <header className="reform-panel p-6 sm:p-8 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-5">
-        <div>
-          <span className="reform-chip">Curation</span>
-          <h2 className="reform-heading-xl text-text mt-3">
-            Play<span className="text-primary">lists</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-muted font-medium max-w-xl">
-            Build, import, and manage your collections with bold clarity.
-          </p>
-        </div>
-        
+      <PageHeader index="02" label="Curation" title="Playlists">
         <button
           onClick={() => setCreateMode("choose")}
-          className="flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-primary-hover text-background text-sm font-extrabold uppercase tracking-wide rounded-xl shadow-[0_12px_30px_-16px_var(--glow)] cursor-pointer transition border border-primary"
+          className="flex items-center justify-center gap-2 px-5 py-3 bg-primary hover:bg-primary-hover text-background text-xs font-bold uppercase tracking-[0.2em] cursor-pointer transition-colors"
         >
           <Plus className="w-4 h-4" />
           Create Playlist
         </button>
-      </header>
+      </PageHeader>
 
       {createMode && (
         <div className="bg-surface border border-border/60 rounded-xl p-6 space-y-5">

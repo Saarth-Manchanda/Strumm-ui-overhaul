@@ -21,6 +21,7 @@ import {
   writeRecentSearches,
 } from "web/lib/recent-searches";
 import Link from "next/link";
+import PageHeader from "web/components/PageHeader";
 
 interface SearchResults {
   songs: Song[];
@@ -497,15 +498,7 @@ export default function SearchPage() {
       {/* Individual JSON-LD script tags for each album */}
       <JsonLdList schemas={albumSchemas} />
 
-      <header className="reform-panel p-6 sm:p-8">
-        <span className="reform-chip">Universal Portal</span>
-        <h1 className="reform-heading-xl text-text mt-3">
-          Search <span className="text-primary">Directory</span>
-        </h1>
-        <p className="mt-3 text-sm sm:text-base text-muted font-medium max-w-2xl">
-          Find songs, artists, albums, podcasts, playlists, and profiles in one bold sweep.
-        </p>
-      </header>
+      <PageHeader index="01" label="Search" title="Search" />
 
       {/* Input */}
       <div className="relative">
@@ -539,7 +532,7 @@ export default function SearchPage() {
           <button
             key={filter}
             onClick={() => setActiveFilter(filter)}
-            className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition cursor-pointer select-none whitespace-nowrap ${
+            className={`px-4 py-1.5 text-xs font-semibold border transition cursor-pointer select-none whitespace-nowrap ${
               activeFilter === filter
                 ? "bg-primary border-primary text-text shadow-lg"
                 : "bg-surface/50 border-border/60 text-muted hover:border-border hover:text-text"

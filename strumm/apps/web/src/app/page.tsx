@@ -15,6 +15,7 @@ import Landing from "web/components/Landing";
 import DiscoverySection, { DiscoverySkeleton } from "web/components/DiscoverySection";
 import LikedSongsSection, { LikedSongsSkeleton } from "web/components/LikedSongsSection";
 import RecentlyPlayedPlaylist from "web/components/RecentlyPlayedPlaylist";
+import PageHeader from "web/components/PageHeader";
 
 export default function HomePage() {
   const { user, token } = useAuthStore();
@@ -52,17 +53,7 @@ export default function HomePage() {
   return (
     <div className="space-y-10 max-w-[1400px] pb-10 soft-enter">
       {/* Editorial Header — bold reform */}
-      <header className="reform-panel relative overflow-hidden p-6 sm:p-8 md:p-10">
-        <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
-        <div className="absolute -left-10 -bottom-16 h-48 w-48 rounded-full bg-accent/15 blur-3xl pointer-events-none" />
-        <span className="reform-chip mb-4">Welcome Home</span>
-        <h1 className="reform-heading-xl text-text mt-2 max-w-4xl">
-          Where your <span className="text-primary text-glow">music</span> lives.
-        </h1>
-        <p className="mt-4 text-sm sm:text-base text-muted max-w-2xl font-medium">
-          Discover, queue, and play with a bolder, louder Strumm experience.
-        </p>
-      </header>
+      <PageHeader index="00" label="Home" title="Where your music lives." />
 
       {/* Global Search — renders immediately */}
       <section aria-label="Search music">
